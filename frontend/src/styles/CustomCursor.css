@@ -1,0 +1,84 @@
+/* Professional Custom Cursor */
+* {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.cursor-outline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover State */
+.custom-cursor.hover .cursor-outline {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.custom-cursor.hover .cursor-dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* Click State */
+.custom-cursor.click .cursor-outline {
+  width: 24px;
+  height: 24px;
+}
+
+.custom-cursor.click .cursor-dot {
+  width: 12px;
+  height: 12px;
+}
+
+/* Text Selection State */
+.custom-cursor.text .cursor-outline {
+  width: 2px;
+  height: 24px;
+  border-radius: 1px;
+  border: none;
+  background: #fff;
+}
+
+.custom-cursor.text .cursor-dot {
+  opacity: 0;
+}
+
+/* Mobile - Hide custom cursor */
+@media (max-width: 768px) {
+  .custom-cursor {
+    display: none !important;
+  }
+  
+  * {
+    cursor: auto !important;
+  }
+}
